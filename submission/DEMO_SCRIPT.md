@@ -13,6 +13,10 @@ Tổng thời lượng: **5** phút. Người dẫn từng nhịp ghi trong cộ
 ## Lệnh chạy live
 
 ```bash
+# CÁCH DỄ NHẤT (khi quay video dự phòng): một lệnh in sẵn lời thoại【NÓI】+ chạy cả nhịp 2 và nhịp 3
+python stretch/demo_video.py
+
+# Hoặc chạy từng nhịp riêng như dưới đây.
 # Nhịp 2: chạy trọn chuỗi một ca trên sân khấu (in trace từng bước + trạng thái máy chủ phiếu)
 python -c "import json,sys; sys.path.insert(0,'.'); from logix.harness import load_parts,run_case; from logix.gen import load_slice; pack=load_slice('data/my_slice'); c=next(c for c in pack['cases'] if c['case_id']=='C-039'); t=run_case(c,pack['world'],11,load_parts('product')); print(json.dumps({'steps':t['steps'],'final_state':t['final_state'],'checker':t['checker']},ensure_ascii=False,indent=1))"
 
