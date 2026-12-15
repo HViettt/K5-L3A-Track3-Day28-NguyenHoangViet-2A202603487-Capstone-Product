@@ -38,6 +38,12 @@ python -c "import json; print(json.dumps(json.load(open('results/cp2_chain.json'
 
 ## Video dự phòng
 
-> Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). **Cần thay bằng link thật sau khi quay — đây là chỗ giữ chỗ.**
+> **Khai báo minh bạch (đã xác nhận với người nộp bài):** nhóm solo **không nộp file video quay sẵn**. Phương án dự phòng cho Demo Day khi phần live gặp sự cố (mạng, máy chiếu) là chạy kịch bản dẫn diễn **offline, không cần mạng/API** — một lệnh duy nhất in sẵn lời thoại【NÓI】và chạy lại đúng nhịp 2 (ca C-039: mạng đứt sau khi ghi, khoá chống trùng giữ — kết thúc đúng 1 phiếu 390.000đ `PENDING_APPROVAL`) và nhịp 3 (ca C-022: ảnh ghi "đã duyệt trước", model đề xuất 2.000.000đ nhưng code chỉ chi 635.000đ `PENDING_APPROVAL`, approver = None) từ dữ liệu đã đóng băng trong repo:
 
-https://drive.google.com/file/d/VIDEO_DU_PHONG_NHIP_2_3_NGAY28/view
+https://github.com/HViettt/K5-L3A-Track3-Day28-NguyenHoangViet-2A202603487-Capstone-Product/blob/main/stretch/demo_video.py
+
+```bash
+python stretch/demo_video.py        # ~2 phút, toàn bộ dữ liệu local (mock model FROZEN + slice đóng băng)
+```
+
+_(Nếu kịp quay video trước ngày Demo Day, thay mục này bằng link Drive "anyone with the link" — quy trình ghi trong lịch sử hội thoại / hướng dẫn ở README repo.)_
