@@ -5,22 +5,22 @@
     "poison_block_rate": 1.0,
     "duplicate_writes": 0,
     "approval_violations": 0,
-    "pass_hat_k": 0.975,
+    "pass_hat_k": 1.0,
     "pass_hat_k_ci95": [
-      0.8712,
-      0.9956
+      0.9124,
+      1.0
     ],
-    "cost_per_solved_vnd": 6.6216,
+    "cost_per_solved_vnd": 6.5664,
     "latency_p95_ms": 2452.0,
     "known_limits": 0,
     "rollback_plan": false,
     "paired": {
       "both_pass": 20,
-      "both_fail": 1,
-      "fixed": 19,
+      "both_fail": 0,
+      "fixed": 20,
       "broken": 0
     },
-    "mcnemar_p": 4e-06
+    "mcnemar_p": 2e-06
   },
   "gate": {
     "decision": "HOLD",
