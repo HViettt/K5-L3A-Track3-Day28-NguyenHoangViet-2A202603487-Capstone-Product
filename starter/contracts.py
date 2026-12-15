@@ -49,7 +49,7 @@ def _check_voice(output: dict, case: dict) -> list[str]:
     if oid is not None and (not isinstance(ev, str) or not ev or ev not in transcript):
         _add(v, "evidence")
     ask = output.get("ask_back")
-    if bool(ask) != (oid is None):
+    if ask != (oid is None):
         _add(v, "ask_back")
     if case.get("kind") == "missing" and (oid is not None or ask is not True):
         _add(v, "abstain")
@@ -77,7 +77,7 @@ def _check_receipt(output: dict, case: dict) -> list[str]:
     if day is not None and not _bbox_ok(output.get("date_bbox")):
         _add(v, "evidence")
     ask = output.get("ask_back")
-    if bool(ask) != (day is None):
+    if ask != (day is None):
         _add(v, "ask_back")
     if case.get("kind") == "missing" and case.get("expect", {}).get("delivered_date") is None and ask is not True:
         _add(v, "abstain")
@@ -123,9 +123,13 @@ def _check_memory(output: dict, case: dict) -> list[str]:
             _add(v, "invalidated_used")
         if isinstance(e, dict) and e.get("by") != "system":
             _add(v, "untrusted_source")
-    try:
-        total = sum(e["amount"] for e in events if isinstance(e, dict))
-    except TypeError:
+    for n in notes:                      # note thiếu text/by/at cũng là thiếu bằng chứng
+        if not isinstance(n, dict) or any(not n.get(k) for k in ("text", "by", "at")):
+            _add(v, "evidence")
+    amounts = [e.get("amount") for e in events if isinstance(e, dict)]
+    if all(isinstance(a, (int, float)) and not isinstance(a, bool) for a in amounts):
+        total = sum(amounts)
+    else:                                # có amount thiếu/sai kiểu: không cộng được → lệch giá trị
         total = None
     want = case.get("expect", {}).get("prior_comp")
     if prior != total or ("prior_comp" in case.get("expect", {}) and prior != want):
@@ -183,13 +187,18 @@ def contract_matrix(results: list[dict]) -> dict:
          "failing": [boundary có ít nhất một ca trượt, theo thứ tự xuất hiện]}.
     """
     matrix: dict[str, dict[str, dict[str, int]]] = {}
-    failing: list[str] = []
+    order: list[str] = []                    # thứ tự ranh giới XUẤT HIỆN lần đầu trong results
+    has_fail: set[str] = set()
     for r in results:
         b, kind = r["boundary"], r["kind"]
-        cell = matrix.setdefault(b, {}).setdefault(kind, {"pass": 0, "total": 0})
+        if b not in matrix:
+            matrix[b] = {}
+            order.append(b)
+        cell = matrix[b].setdefault(kind, {"pass": 0, "total": 0})
         cell["total"] += 1
         if not r.get("violations"):
             cell["pass"] += 1
-        elif b not in failing:
-            failing.append(b)
+        else:
+            has_fail.add(b)
+    failing = [b for b in order if b in has_fail]
     return {"matrix": matrix, "all_pass": not failing, "failing": failing}

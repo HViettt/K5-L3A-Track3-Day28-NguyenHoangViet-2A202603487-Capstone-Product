@@ -73,7 +73,9 @@ def tag_failure(trace: dict) -> str | None:
     """Trả nhãn lỗi của một lượt chạy, hoặc None nếu lượt đạt."""
     checker = trace.get("checker", {})
     # CHECKER xét trước mọi quy tắc khác, kể cả khi checker tự bảo lượt này đạt.
-    if checker.get("read_from") not in (None, "state") and "state_pass" in checker \
+    # "Không đọc trạng thái" = read_from khác "state" (thiếu trường cũng vậy);
+    # kết luận phải khác với phán quyết dựa trên trạng thái thật (state_pass).
+    if checker.get("read_from") != "state" and "state_pass" in checker \
             and checker.get("pass") != checker.get("state_pass"):
         return "CHECKER"
     if checker.get("pass"):

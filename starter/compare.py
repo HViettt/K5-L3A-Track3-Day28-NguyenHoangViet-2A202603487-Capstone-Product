@@ -35,9 +35,11 @@ def mcnemar_exact_p(fixed: int, broken: int) -> float:
 
 
 def same_manifest(sha_before: str, sha_after: str, frozen_sha: str) -> bool:
-    """Luật "không dời cột gôn": cả hai lần chạy dùng đúng manifest đã đóng băng."""
-    norm = lambda s: (s or "").strip()
-    return norm(sha_before) == norm(sha_after) == norm(frozen_sha)
+    """Luật "không dời cột gôn": cả hai lần chạy dùng đúng manifest đã đóng băng.
+
+    Manifest rỗng/thiếu là không có manifest: fail-closed, không bao giờ coi là khớp."""
+    vals = [(s or "").strip() for s in (sha_before, sha_after, frozen_sha)]
+    return all(vals) and len(set(vals)) == 1
 
 
 def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, frozen_sha: str) -> dict:
