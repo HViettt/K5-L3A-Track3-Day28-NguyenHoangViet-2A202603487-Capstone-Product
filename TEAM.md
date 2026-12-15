@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: NguyenHoangViet (solo · 1 thành viên kiêm nhiệm mọi vai)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): `VIET-2A202603487`
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Hoàng Việt | 202603487 | P1–P5 | Toàn bộ chặng CP0–CP6 (solo): hợp đồng, đo, quy lỗi, sửa B1–B5, cổng sẵn sàng, demo |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
